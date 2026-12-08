@@ -24,6 +24,30 @@
           "value": "该猜想刻画恰有两个顶点达到最大度的线性 Jaco 图的阶，并要求以图阶实现一条平移后的 Beatty 数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The main clause starts at n=3. The shared clause includes n=2 to realize a(2)=2. At t=3, a(3)=4 is the first order in the main clause. Index 1 gives −1 and lies outside the question.",
+        "correspondence": {
+          "conclusion": "Characterize exactly which orders n≥3 give two maximizers and realize every t≥2 by a graph of order a(t) with two maximizers.",
+          "correspondence": "The earlier-neighbor count d_i leaves i−d_i outgoing choices at step i, so the terminal label is min(n,2i−d_i). The two statements then use cardinality of the full maximum-degree set and equality with the same integer-valued floor formula.",
+          "definitions": "The undirected edges use the capped endpoint recursion, X_n contains all maximum-degree vertices, and a(t)=⌊t φ²⌋−3 with the original A057843 index.",
+          "hypotheses": "The main clause has n≥3 and t≥2. The order realization ranges over every t≥2 and permits n=2 in accordance with the shared family and Table 1.",
+          "reviewer": "site-review-J4RuHOo4GqjlfE4YolqSBxn25uaKuJ2tpdnmCeRBYco",
+          "scope": "The reviewed target covers 2.5(b). The attached p-graphical clause uses |X|=2 as a filter and order as the numerical parameter, as declared in the frozen text.",
+          "source_statement": "Johan Kok, arXiv:2507.16500v1, §2.2 Conjecture 2.5(b), printed p. 5 and the shared p-graphical paragraph on p. 6. The p-graphical definition is in §1 p. 2 and the graph construction and Table 1 are in §2."
+        },
+        "dependencies": "Kok’s §§1–2, Table 1, the OEIS sequence definition and Mathlib. The independent proof uses JacoMaximumSet.result at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "n and t are naturals with the indicated lower bounds, equivalent to the source’s positive integers. Each graph has vertex labels 1 through n. The sequence has integer values.",
+        "evidence": {
+          "audit_sha256": "c5fd104bc28161015e45a3a5be257fb5a6631a578f0b546239b9097ac00b96a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd7ccaa671ae97f1c91c7e0d0311b935128e7fc4dac0a6a9a3f6ced45dbf50fe"
+        },
+        "nonvacuity": "The paper’s Table 1 lists two maximizers at orders 2, 4 and 7, one at 3, and three at 6.",
+        "preparer": "site-publication-38b5106eaf12940e58f3758443205d66eaf335a9",
+        "reviewer": "site-review-J4RuHOo4GqjlfE4YolqSBxn25uaKuJ2tpdnmCeRBYco",
+        "source_sha256": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718",
+        "target_digest": "209b39d7817436db0fa758626f335397f884a011fed7c61cc9d03d716ef3f627"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "38b5106eaf12940e58f3758443205d66eaf335a9",
         "sha256": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "209b39d7817436db0fa758626f335397f884a011fed7c61cc9d03d716ef3f627"
     }
   }
