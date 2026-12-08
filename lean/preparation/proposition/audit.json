@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Endpoints r_1=2 and r_2=3 yield the initial labeled path at n≥3. Restriction to n=2 gives K₂, as in Table 1.",
+      "clause": "finite-undirected-jaco-construction",
+      "conclusion": "Induction on i identifies the consecutive edges in the frozen SimpleGraph with Kok’s construction.",
+      "definitions": "At label i the table counts earlier neighbors d_i. The largest allowed later-neighbor count is i − d_i before truncation, so the endpoint is 2i − d_i. The adjacency predicate includes both orientations of the same undirected edge.",
+      "dependencies": "Kok §2, printed pp. 2–3, and Table 1. The frozen file uses Finset and SimpleGraph from Mathlib.",
+      "hypotheses": "At each step, earlier labels and their endpoints have already been processed. An earlier endpoint still reaches label i after truncation exactly when it reaches i before truncation, since i ≤ n.",
+      "nonvacuity": "The recursion starts at a dummy entry of index zero and constructs every finite positive order.",
+      "quantifiers": "The graph of order n has labels 1 through n. The endpoint recursion runs in increasing label order.",
+      "scope_and_credit": "Kok refers to his earlier work for the construction. The standalone graph definitions adapt the fixed TrureTuring implementation, which has the same endpoint recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both vertices of J₂ have degree one. In J₃ only v₂ has maximum degree.",
+      "clause": "jaconian-set",
+      "conclusion": "The filtered set contains exactly the vertices of maximum degree.",
+      "definitions": "SimpleGraph.degree uses the undirected neighbor set. The embedding sends each vertex subtype to its label and preserves cardinality.",
+      "dependencies": "Kok §2 and Table 1, printed pp. 3–4, and the frozen definition of kokJacoGraph.",
+      "hypotheses": "The graph is finite and uses all labels in the closed integer interval from 1 to n.",
+      "nonvacuity": "Table 1 gives X₄={v₂,v₃}. At order 6 it gives three maximizers.",
+      "quantifiers": "The filter visits all vertices of J_n. Every n in the conjecture or realization has a nonempty vertex set.",
+      "scope_and_credit": "The subset definition is from Kok. The later TrureTuring theorem concerns cardinality of the same set for all n≥2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS offset is 1,2 and the first four terms are −1, 2, 4, 7. The main assertion limits the orders to n≥3.",
+      "clause": "a057843",
+      "conclusion": "The code takes the floor of the real product and then subtracts three.",
+      "definitions": "Real.goldenRatio is (1+√5)/2. Squaring gives (1+√5)²/4. The integer codomain retains the OEIS term −1 at index 1.",
+      "dependencies": "Conjecture 2.5(b) and A057843 fields %N, %O and %S.",
+      "hypotheses": "Both target clauses explicitly require t≥2.",
+      "nonvacuity": "For instance t=3 gives 4 and t=4 gives 7, both occurring as orders in Table 1.",
+      "quantifiers": "The sequence is used at its original indices t≥2 in both target conjuncts.",
+      "scope_and_credit": "N. J. A. Sloane submitted the OEIS sequence in 2000. Johan Kok conjectured its graph interpretation in 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order n=2 occurs in the sequence at t=2 and is outside this conjunct. The first admissible order in the range is 4.",
+      "clause": "order-classification",
+      "conclusion": "Both directions of the enumeration are asserted at every admissible graph order.",
+      "definitions": "kokJaconian n is the maximum-degree vertex set. The order n is cast to the integer codomain of A057843.",
+      "dependencies": "Kok §2.2, printed p. 5. The pinned cardinality theorem and the adapter’s floor identity prove the biconditional.",
+      "hypotheses": "The left side uses precisely two maximizers in one finite linear Jaco graph and the outer order cutoff is n≥3.",
+      "nonvacuity": "Table 1 supplies n=4 in the class and n=3 outside the class.",
+      "quantifiers": "For every n≥3, membership in the range of the indexed formula for t≥2 is equivalent to having two maximizers.",
+      "scope_and_credit": "This is Johan Kok’s part (b). Parts (a) and (c) concern singleton and tripleton maximum sets respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "J₂ realizes t=2 and J₄ realizes t=3. The excluded OEIS term a(1)=−1 cannot be a graph order.",
+      "clause": "order-realization",
+      "conclusion": "Taking G_t=J_{a(t)}(x) realizes every term in the range given in part (b).",
+      "definitions": "Under the reading explicitly stated in the frozen manuscript, |X|=2 selects the graphs and p(G)=|V(G)| is the numeric parameter for the p-graphical definition in §1.",
+      "dependencies": "Kok §1, printed p. 2, Table 1 on p. 3 and the shared paragraph on p. 6.",
+      "hypotheses": "The shared paragraph permits J_n(x) for all positive orders. J₁ has one maximizer by Table 1, so the filtered family starts at n=2.",
+      "nonvacuity": "Table 1 shows both endpoint examples and the proof establishes a(t)≥2 at every admissible t.",
+      "quantifiers": "For every index t≥2 there is an order n≥2 meeting the filter and with n=a(t). The order is determined by t, yielding an indexed family.",
+      "scope_and_credit": "The printed equality juxtaposes a graph parameter and a predicate. A constant numeric value |X|=2 gives an immediate conflict with a(3)=4. The scope accepted here is the frozen manuscript’s explicitly stated graph-order interpretation of Kok’s part (b).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd7ccaa671ae97f1c91c7e0d0311b935128e7fc4dac0a6a9a3f6ced45dbf50fe",
+  "repository": "lean4human/L4H-20261208-093439-2464-KokJacoTwoMaximumVerticesA057843",
+  "reviewer_operation": "site-review-J4RuHOo4GqjlfE4YolqSBxn25uaKuJ2tpdnmCeRBYco",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition preserves the equivalence in 2.5(b) for all n≥3 with the same sequence, integer floor, offset and t≥2. Its finite undirected graph has Kok’s adjacency by induction on the endpoint recursion. The p-graphical display on p. 6 writes p(G)=|X|=2 and uses the family of positive-order Jaco graphs, while §1 defines a numerical graph parameter. As a numerical parameter restricted to the selected graphs, |X| would be constantly two, whereas a(3)=4. Using |X|=2 to select graphs and their order as the numerical parameter carries forward the order being enumerated in (b). This reading is explicit in the published statement and assumptions. Table 1 supplies J₂ with two maximizers, realizing t=2 in the shared family without changing the n≥3 bound of the principal classification. The proof supplies both directions of the classification and realizes every admissible index under that reading.",
+  "source_digest": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718",
+  "target_id": "proposition"
+}

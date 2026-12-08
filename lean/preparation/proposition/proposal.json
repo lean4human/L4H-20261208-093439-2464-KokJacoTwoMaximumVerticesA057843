@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge3$, Kok starts with the path $v_1v_2v_3$ and $n-3$ isolated vertices. In increasing order $i=3,\\ldots,n-1$, add edges from $v_i$ to consecutive later vertices, as many as keep its degree at most $i$.",
+      "id": "finite-undirected-jaco-construction",
+      "lean_fragment": "def kokJacoExtend (table : Array ℕ) (i : ℕ) : Array ℕ :=\n  let earlier := ((Finset.range i).filter fun j => 1 ≤ j ∧ i ≤ table[j]!).card\n  table.push (2 * i - earlier)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_n$ be the set of all maximum-degree vertices of the underlying simple undirected graph $J_n(x)$.",
+      "id": "jaconian-set",
+      "lean_fragment": "noncomputable def kokJaconian (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : KokJacoVertex n =>\n    (kokJacoGraph n).degree v = (kokJacoGraph n).maxDegree).map\n      (Function.Embedding.subtype _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(t)=\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-3$ for OEIS A057843 at its original index $t$.",
+      "id": "a057843",
+      "lean_fragment": "noncomputable def kokA057843 (t : ℕ) : ℤ :=\n  ⌊(t : ℝ) * Real.goldenRatio ^ 2⌋ - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge3$, is $\\lvert X_n\\rvert=2$ equivalent to $n=a(t)$ for some integer $t\\ge2$?",
+      "id": "order-classification",
+      "lean_fragment": "(∀ n : ℕ, 3 ≤ n →\n    ((kokJaconian n).card = 2 ↔ ∃ t : ℕ, 2 ≤ t ∧ (n : ℤ) = kokA057843 t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The p-graphical clause, read as realization of graph order, asks whether for every integer $t\\ge2$ there is an integer $n\\ge2$ with $\\lvert X_n\\rvert=2$ and $n=a(t)$.",
+      "id": "order-realization",
+      "lean_fragment": "(∀ t : ℕ, 2 ≤ t → ∃ n : ℕ, 2 ≤ n ∧ (kokJaconian n).card = 2 ∧ (n : ℤ) = kokA057843 t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38b5106eaf12940e58f3758443205d66eaf335a9",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the two-way A057843 classification for orders n≥3 and realizes every t≥2 using graph order as the numerical parameter on the two-maximizer family. The initial realizing graph is J₂.",
+      "credit": "Johan Kok posed Conjecture 2.5(b) in arXiv:2507.16500v1 on 22 July 2025. N. J. A. Sloane submitted A057843 on 24 November 2000. The fixed TrureTuring declaration JacoMaximumSet.result supplies the cardinality law, and the Lean adaptation derives the exact sequence and its realization.",
+      "motivation": "Kok’s Table 1 records maximum-degree vertex sets across the first linear Jaco graphs. Conjecture 2.5(b) predicts the graph orders at which that set has size two.",
+      "statement": "Let $X_n$ be the set of all maximum-degree vertices of the underlying simple undirected graph $J_n(x)$. Write $a(t)=\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-3$ for OEIS A057843 at its original index $t$. For every integer $n\\ge3$, is $\\lvert X_n\\rvert=2$ equivalent to $n=a(t)$ for some integer $t\\ge2$?\n\nThe p-graphical clause, read as realization of graph order, asks whether for every integer $t\\ge2$ there is an integer $n\\ge2$ with $\\lvert X_n\\rvert=2$ and $n=a(t)$. The realizing family then uses $G_t=J_{a(t)}(x)$ and $p(G_t)=|V(G_t)|=a(t)$.",
+      "title": "Kok’s Conjecture 2.5(b) on linear Jaco graphs with two maximum-degree vertices"
+    },
+    "zh": {
+      "contribution": "冻结目标给出 n≥3 时与 A057843 对应的双向刻画。附款以图阶为数值参数，在恰有两个最大度顶点的图族中实现每个 t≥2 的数列项，首项由 J₂ 实现。",
+      "credit": "Johan Kok 于 2025 年 7 月 22 日在 arXiv:2507.16500v1 提出猜想 2.5(b)。N. J. A. Sloane 于 2000 年 11 月 24 日提交 A057843。固定的 TrureTuring 声明 JacoMaximumSet.result 给出最大度顶点集的基数公式，Lean 解答据此推出原数列刻画和图阶实现。",
+      "motivation": "Kok 在表 1 列出若干有限线性 Jaco 图的最大度顶点集。猜想 2.5(b) 预测该集合恰有两个顶点时的图阶。",
+      "statement": "令 $X_n$ 为有限线性 Jaco 图的无向简单底图 $J_n(x)$ 中达到最大度的全部顶点。按 OEIS A057843 的原下标 $t$，令 $a(t)=\\left\\lfloor\\frac{t(1+\\sqrt{5})^2}{4}\\right\\rfloor-3$。对每个整数 $n\\ge3$，$\\lvert X_n\\rvert=2$ 是否等价于存在整数 $t\\ge2$ 使 $n=a(t)$？\n\n将 p-graphical 附款解释为图阶的实现。对每个整数 $t\\ge2$，是否存在整数 $n\\ge2$使 $\\lvert X_n\\rvert=2$ 且 $n=a(t)$？实现族取 $G_t=J_{a(t)}(x)$，图参数取 $p(G_t)=|V(G_t)|=a(t)$。",
+      "title": "Kok 猜想 2.5(b) 关于恰有两个最大度顶点的线性 Jaco 图"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093439-2464-KokJacoTwoMaximumVerticesA057843",
+  "review_scope": {
+    "boundary_cases": "The main clause starts at n=3. The shared clause includes n=2 to realize a(2)=2. At t=3, a(3)=4 is the first order in the main clause. Index 1 gives −1 and lies outside the question.",
+    "correspondence": {
+      "conclusion": "Characterize exactly which orders n≥3 give two maximizers and realize every t≥2 by a graph of order a(t) with two maximizers.",
+      "correspondence": "The earlier-neighbor count d_i leaves i−d_i outgoing choices at step i, so the terminal label is min(n,2i−d_i). The two statements then use cardinality of the full maximum-degree set and equality with the same integer-valued floor formula.",
+      "definitions": "The undirected edges use the capped endpoint recursion, X_n contains all maximum-degree vertices, and a(t)=⌊t φ²⌋−3 with the original A057843 index.",
+      "hypotheses": "The main clause has n≥3 and t≥2. The order realization ranges over every t≥2 and permits n=2 in accordance with the shared family and Table 1.",
+      "reviewer": "site-review-J4RuHOo4GqjlfE4YolqSBxn25uaKuJ2tpdnmCeRBYco",
+      "scope": "The reviewed target covers 2.5(b). The attached p-graphical clause uses |X|=2 as a filter and order as the numerical parameter, as declared in the frozen text.",
+      "source_statement": "Johan Kok, arXiv:2507.16500v1, §2.2 Conjecture 2.5(b), printed p. 5 and the shared p-graphical paragraph on p. 6. The p-graphical definition is in §1 p. 2 and the graph construction and Table 1 are in §2."
+    },
+    "dependencies": "Kok’s §§1–2, Table 1, the OEIS sequence definition and Mathlib. The independent proof uses JacoMaximumSet.result at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "n and t are naturals with the indicated lower bounds, equivalent to the source’s positive integers. Each graph has vertex labels 1 through n. The sequence has integer values.",
+    "nonvacuity": "The paper’s Table 1 lists two maximizers at orders 2, 4 and 7, one at 3, and three at 6.",
+    "preparer": "site-publication-38b5106eaf12940e58f3758443205d66eaf335a9",
+    "reviewer": "site-review-J4RuHOo4GqjlfE4YolqSBxn25uaKuJ2tpdnmCeRBYco",
+    "source_sha256": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718",
+    "target_digest": "209b39d7817436db0fa758626f335397f884a011fed7c61cc9d03d716ef3f627"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok"
+    ],
+    "locator": "arXiv:2507.16500v1, §2.2, Conjecture 2.5(b), printed p. 5 and shared p-graphical paragraph on p. 6. See §1, p. 2 for p-graphical and §2, pp. 2–3 for construction and Table 1.",
+    "path": "README.md",
+    "prior_credit": "Kok poses the conjecture and records the small orders in Table 1. N. J. A. Sloane submitted OEIS A057843 in 2000. The pinned TrureTuring contributors prove the maximum-set cardinality formula for every n ≥ 2 in JacoMaximumSet.result. The floor conversion from that theorem yields this enumeration and the graph-order realization.",
+    "revision": "38b5106eaf12940e58f3758443205d66eaf335a9",
+    "sha256": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718"
+  },
+  "source_digest": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718",
+  "sources": {
+    "README.md": {
+      "sha256": "28750d8ffc5f6f2f67af4d88738b0ee362498d11105440b963d5df2ef147a718"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Append the uncapped right endpoint of vertex `i` after counting its earlier neighbors. -/\ndef kokJacoExtend (table : Array ℕ) (i : ℕ) : Array ℕ :=\n  let earlier := ((Finset.range i).filter fun j => 1 ≤ j ∧ i ≤ table[j]!).card\n  table.push (2 * i - earlier)\n\n/-- The endpoint table, with a dummy entry at index zero. -/\ndef kokJacoEndpoints : ℕ → Array ℕ\n  | 0 => ([0] : List ℕ).toArray\n  | i + 1 => kokJacoExtend (kokJacoEndpoints i) (i + 1)\n\ndef kokJacoRight (i : ℕ) : ℕ :=\n  (kokJacoEndpoints i).back!\n\ndef kokJacoAdj (i j : ℕ) : Prop :=\n  (i < j ∧ j ≤ kokJacoRight i) ∨ (j < i ∧ i ≤ kokJacoRight j)\n\n/-- Positive vertex labels, truncated at the order of the graph. -/\nabbrev KokJacoVertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The simple undirected finite linear Jaco graph of order `n`. -/\ndef kokJacoGraph (n : ℕ) : SimpleGraph (KokJacoVertex n) where\n  Adj a b := kokJacoAdj a.1 b.1\n  symm := ⟨by\n    intro a b hab\n    rcases hab with hab | hab\n    · exact Or.inr hab\n    · exact Or.inl hab⟩\n  loopless := ⟨by\n    intro a haa\n    rcases haa with haa | haa <;> omega⟩\n\nprivate instance (n : ℕ) : DecidableRel (kokJacoGraph n).Adj := by\n  intro a b\n  simp only [kokJacoGraph, kokJacoAdj]\n  infer_instance\n\n/-- All labels whose undirected degree equals the maximum degree. -/\nnoncomputable def kokJaconian (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : KokJacoVertex n =>\n    (kokJacoGraph n).degree v = (kokJacoGraph n).maxDegree).map\n      (Function.Embedding.subtype _)\n\n/-- OEIS A057843 at its original index, allowing the negative first term. -/\nnoncomputable def kokA057843 (t : ℕ) : ℤ :=\n  ⌊(t : ℝ) * Real.goldenRatio ^ 2⌋ - 3\n\n/-- Kok's Conjecture 2.5(b) and the order realization on the two-maximizer family. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ≤ n →\n    ((kokJaconian n).card = 2 ↔ ∃ t : ℕ, 2 ≤ t ∧ (n : ℤ) = kokA057843 t)) ∧\n  (∀ t : ℕ, 2 ≤ t → ∃ n : ℕ, 2 ≤ n ∧ (kokJaconian n).card = 2 ∧ (n : ℤ) = kokA057843 t)\n",
+    "state": "preparing",
+    "target_digest": "209b39d7817436db0fa758626f335397f884a011fed7c61cc9d03d716ef3f627"
+  },
+  "target_id": "proposition"
+}
